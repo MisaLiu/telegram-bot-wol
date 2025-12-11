@@ -7,6 +7,12 @@ import wol from 'wol';
 if (!process.env.TARGET_MAC_ADDR) throw new Error('Target Mac address not set!');
 if (!process.env.TG_BOT_TOKEN) throw new Error('Telegram bot token not set!');
 
+const WakeOptions = {};
+
+if (!!process.env.TARGET_BROADCAST_ADDR) {
+  WakeOptions['address'] = process.env.TARGET_BROADCAST_ADDR;
+}
+
 const BotOptions = {
   webhookReply: false,
 };
@@ -49,7 +55,7 @@ bot.command('start', (ctx) => {
 });
 
 bot.command('wol', (ctx) => {
-  wol.wake(process.env.TARGET_MAC_ADDR, (err, res) => {
+  wol.wake(process.env.TARGET_MAC_ADDR, WakeOptions, (err) => {
     if (err) {
       return ctx.reply(code(err));
     }
