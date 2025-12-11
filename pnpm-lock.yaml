@@ -17,6 +17,9 @@ importers:
       telegraf:
         specifier: ^4.16.3
         version: 4.16.3
+      wol:
+        specifier: ^1.0.7
+        version: 1.0.7
 
 packages:
 
@@ -102,6 +105,10 @@ packages:
   whatwg-url@5.0.0:
     resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
 
+  wol@1.0.7:
+    resolution: {integrity: sha512-kg7ETY8g3V5+3GVhUfWCVjeXuCmfrX6xfw4cw4c88+MtoxkbFmcs9Y5yhT1wwOL8inogFUQZ8JMzH9OekaaawQ==}
+    hasBin: true
+
 snapshots:
 
   '@telegraf/types@7.1.0': {}
@@ -174,3 +181,5 @@ snapshots:
     dependencies:
       tr46: 0.0.3
       webidl-conversions: 3.0.1
+
+  wol@1.0.7: {}

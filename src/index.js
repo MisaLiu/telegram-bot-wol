@@ -1,6 +1,11 @@
 import 'dotenv/config';
 import { Telegraf } from 'telegraf';
+import { code } from 'telegraf/format';
 import { HttpsProxyAgent } from 'https-proxy-agent';
+import wol from 'wol';
+
+if (!process.env.TARGET_MAC_ADDR) throw new Error('Target Mac address not set!');
+if (!process.env.TG_BOT_TOKEN) throw new Error('Telegram bot token not set!');
 
 const BotOptions = {
   webhookReply: false,
@@ -41,6 +46,16 @@ bot.use((ctx, next) => {
 
 bot.command('start', (ctx) => {
   ctx.reply('Hello world!');
+});
+
+bot.command('wol', (ctx) => {
+  wol.wake(process.env.TARGET_MAC_ADDR, (err, res) => {
+    if (err) {
+      return ctx.reply(code(err));
+    }
+
+    ctx.reply('Successfully sent WoL packages');
+  });
 });
 
 bot.launch(() => {
